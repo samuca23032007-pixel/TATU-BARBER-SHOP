@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatu Barber Shop | Agendamento online</title>
+<meta name="description" content="Agende seu horário na Tatu Barber Shop, na Vila Aeroporto, em Campinas.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== CORES: altere aqui para mudar o site inteiro ===== */
+:root{--fundo:#0e0e0e;--card:#181818;--borda:#2c2c2c;--texto:#f2eee6;--suave:#a8a299;--destaque:#c9a24b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,Arial,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,100% - 32px);margin:auto}
+section{padding:72px 0;scroll-margin-top:60px}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:8px}
+.sub{color:var(--suave);margin-bottom:32px}
+
+/* Menu */
+header{position:sticky;top:0;z-index:10;background:rgba(14,14,14,.95);border-bottom:1px solid var(--borda)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap;gap:8px;padding:10px 0}
+.logo{font-size:1.3rem}.logo span{color:var(--destaque)}
+nav ul{display:flex;gap:20px;list-style:none;font-size:.9rem}
+nav ul a:hover{color:var(--destaque)}
+
+/* Botões */
+.btn{display:inline-block;background:var(--destaque);color:#111;border:2px solid var(--destaque);padding:13px 26px;font:700 1rem Oswald,Impact,sans-serif;text-transform:uppercase;cursor:pointer;border-radius:4px}
+.btn:hover{filter:brightness(1.1)}
+.btn.vazado{background:transparent;color:var(--texto)}
+
+/* Topo */
+.hero{padding:100px 0;text-align:center;background:radial-gradient(circle at 50% 0,#2a2314,var(--fundo) 65%)}
+.faixa{width:90px;height:10px;margin:0 auto 24px;background:repeating-linear-gradient(135deg,#b8322f 0 8px,#f2eee6 8px 16px,#27508f 16px 24px)}
+.hero h1{font-size:clamp(2.8rem,11vw,6rem)}
+.hero h1 span{color:var(--destaque);display:block}
+.hero p{color:var(--suave);max-width:520px;margin:18px auto 32px}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Serviços */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:24px;text-align:left;color:var(--texto);font:inherit;cursor:pointer}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{color:var(--suave);font-size:.9rem}
+.card strong{display:block;margin-top:14px;color:var(--destaque)}
+.card:hover,.card.ativo{border-color:var(--destaque)}
+.card.ativo{background:#241f12}
+
+/* Formulário */
+.alt{background:#131313}
+form{max-width:720px;display:grid;gap:18px}
+.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--borda);color:var(--texto);padding:12px;border-radius:4px;font:inherit;color-scheme:dark}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+.horarios{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hora{background:var(--card);border:1px solid var(--borda);color:var(--texto);padding:9px 14px;border-radius:4px;cursor:pointer}
+.hora:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.hora.ativo{background:var(--destaque);color:#111;border-color:var(--destaque)}
+.resumo{border:1px dashed var(--destaque);padding:16px;border-radius:6px;font-size:.95rem}
+#erro{color:#ff8a80;font-weight:600}
+
+footer{border-top:1px solid var(--borda);padding:28px 0;text-align:center;color:var(--suave);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#inicio" class="logo">Tatu <span>Barber Shop</span></a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#agendar">Agendar</a></li>
+      <li><a href="#local">Localização</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="faixa"></div>
+      <h1>Tatu <span>Barber Shop</span></h1>
+      <p>Cortes adulto e infantil, degradê, tesoura, barba e sobrancelha na Vila Aeroporto, em Campinas.</p>
+      <div class="acoes">
+        <a href="#agendar" class="btn">Agendar horário</a>
+        <a href="https://www.instagram.com/tatubarber_shop/" target="_blank" rel="noopener" class="btn vazado">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <h2>Serviços</h2>
+      <p class="sub">Toque para selecionar um ou mais. Também vendemos gel, pomadas e outros produtos.</p>
+      <div class="grid" id="listaServicos"></div>
+    </div>
+  </section>
+
+  <section id="agendar" class="alt">
+    <div class="container">
+      <h2>Agende seu horário</h2>
+      <p class="sub">O pedido é enviado pelo WhatsApp. O horário só vale depois da confirmação da barbearia.</p>
+      <form id="form" novalidate>
+        <div class="linha">
+          <label>Seu nome<input id="nome" maxlength="80" autocomplete="name"></label>
+          <label>Data<input type="date" id="data"></label>
+        </div>
+        <div>
+          <strong>Horário</strong>
+          <div class="horarios" id="horarios"><span class="sub">Escolha uma data.</span></div>
+        </div>
+        <label>Observação (opcional)<textarea id="obs" maxlength="500" rows="3"></textarea></label>
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+        <p id="erro" role="alert"></p>
+        <button class="btn" type="submit">Confirmar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="local">
+    <div class="container">
+      <h2>Localização</h2>
+      <p class="sub">Avenida Suaçuna, 59 · Vila Aeroporto · Campinas - SP<br>WhatsApp: (19) 98724-3068</p>
+      <div class="acoes" style="justify-content:flex-start">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Sua%C3%A7una+59+Vila+Aeroporto+Campinas+SP">Como chegar</a>
+        <a class="btn vazado" target="_blank" rel="noopener" href="https://wa.me/5519987243068">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Tatu Barber Shop · Campinas - SP</footer>
+
+<script>
+/* =====================================================
+   CONFIGURAÇÕES: edite somente este bloco
+   ===================================================== */
+const WHATSAPP = "5519987243068";           // 55 + DDD + número
+
+// preco: número (ex.: 35) ou null para mostrar "Consultar"
+const SERVICOS = [
+  { nome: "Corte adulto",        desc: "Degradê ou tesoura.",              preco: 40.00 },
+  { nome: "Corte infantil",      desc: "Corte para os pequenos.",          preco: null },
+  { nome: "Barba",               desc: "Barba feita no capricho.",         preco: null },
+  { nome: "Barba desenhada",     desc: "Contorno e desenho da barba.",     preco: null },
+  { nome: "Sobrancelha",         desc: "Masculina e feminina.",            preco: null },
+  { nome: "Relaxamento / Alisamento", desc: "Para alinhar os fios.",       preco: null }
+];
+
+// Funcionamento (PROVISÓRIO: confirmar com a barbearia)
+const DIAS_ABERTOS = [2, 3, 4, 5, 6];       // 0=domingo, 1=segunda ... 6=sábado
+const ABRE = 9;                              // hora de abertura
+const FECHA = 19;                            // hora de fechamento
+const INTERVALO = 30;                        // minutos entre horários
+
+// Supabase (agenda online): cole os dados do seu projeto
+const SUPABASE_URL = "";   // ex.: https://abcdefgh.supabase.co
+const SUPABASE_KEY = "";   // chave "publishable" (NUNCA a "secret")
+
+/* ===== A partir daqui é o funcionamento do site ===== */
+const $ = id => document.getElementById(id);
+const escolhidos = new Set();
+let horaEscolhida = "";
+
+const textoPreco = p => p === null ? "Consultar" : p.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const dois = n => String(n).padStart(2, "0");
+const isoLocal = d => `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+
+// Cria os cartões de serviço
+SERVICOS.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "card";
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<h3>${s.nome}</h3><p>${s.desc}</p><strong>${textoPreco(s.preco)}</strong>`;
+  b.onclick = () => {
+    escolhidos.has(i) ? escolhidos.delete(i) : escolhidos.add(i);
+    b.classList.toggle("ativo", escolhidos.has(i));
+    b.setAttribute("aria-pressed", escolhidos.has(i));
+    atualizarResumo();
+  };
+  $("listaServicos").appendChild(b);
+});
+
+// Chama uma função do banco no Supabase
+const online = SUPABASE_URL && SUPABASE_KEY;
+async function banco(funcao, dados) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${funcao}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(dados)
+  });
+  const texto = await r.text();
+  const corpo = texto ? JSON.parse(texto) : null;
+  if (!r.ok) throw corpo || {};
+  return corpo;
+}
+
+let pedido = 0;   // evita misturar respostas ao trocar de data rapidamente
+
+// Gera os horários da data escolhida (esconde os que já passaram)
+async function gerarHorarios() {
+  const atual = ++pedido;
+  const area = $("horarios");
+  area.innerHTML = "";
+  horaEscolhida = "";
+  const valor = $("data").value;
+  const aviso = t => area.innerHTML = `<span class="sub">${t}</span>`;
+  if (!valor) return aviso("Escolha uma data.");
+  if (valor < isoLocal(new Date())) return aviso("Essa data já passou.");
+  if (!DIAS_ABERTOS.includes(new Date(valor + "T12:00").getDay())) return aviso("Fechado nesse dia. Escolha outra data.");
+
+  let ocupados = [];
+  if (online) {
+    aviso("Carregando horários...");
+    try { ocupados = await banco("horarios_ocupados", { p_data: valor }); }
+    catch { if (atual === pedido) aviso("Não foi possível carregar a agenda. Escolha a data novamente."); return; }
+    if (atual !== pedido) return;
+    area.innerHTML = "";
+  }
+
+  for (let m = ABRE * 60; m < FECHA * 60; m += INTERVALO) {
+    const hora = `${dois(Math.floor(m / 60))}:${dois(m % 60)}`;
+    if (new Date(`${valor}T${hora}`) <= new Date()) continue;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hora";
+    b.textContent = hora;
+    if (ocupados.includes(hora)) {
+      b.disabled = true;
+      b.title = "Horário ocupado";
+    }
+    b.onclick = () => {
+      horaEscolhida = hora;
+      area.querySelectorAll(".hora").forEach(x => x.classList.toggle("ativo", x === b));
+      atualizarResumo();
+    };
+    area.appendChild(b);
+  }
+  if (!area.children.length) aviso("Não há mais horários nesse dia.");
+}
+
+function listaEscolhida() { return [...escolhidos].sort().map(i => SERVICOS[i]); }
+
+function textoTotal(lista) {
+  if (!lista.length || lista.some(s => s.preco === null)) return "a consultar";
+  return textoPreco(lista.reduce((t, s) => t + s.preco, 0));
+}
+
+function dataBR() { return $("data").value.split("-").reverse().join("/"); }
+
+function atualizarResumo() {
+  const l = listaEscolhida();
+  $("resumo").textContent =
+    `Serviços: ${l.map(s => s.nome).join(", ") || "nenhum selecionado"} | ` +
+    `Data: ${$("data").value ? dataBR() : "-"} | Horário: ${horaEscolhida || "-"} | Total: ${textoTotal(l)}`;
+  $("erro").textContent = "";
+}
+
+$("data").min = isoLocal(new Date());
+$("data").onchange = () => { gerarHorarios(); atualizarResumo(); };
+
+// Valida e abre o WhatsApp com a mensagem pronta
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const l = listaEscolhida();
+  const nome = $("nome").value.trim();
+  const falta = !l.length ? "Selecione pelo menos um serviço na seção Serviços."
+              : !nome ? "Digite seu nome."
+              : !$("data").value ? "Escolha uma data."
+              : !horaEscolhida ? "Escolha um horário." : "";
+  if (falta) { $("erro").textContent = falta; return; }
+
+  const obs = $("obs").value.trim();
+  const msg = `Olá! Quero agendar um horário.\n\nNome: ${nome}\nServiços: ${l.map(s => s.nome).join(", ")}\n` +
+              `Data: ${dataBR()}\nHorário: ${horaEscolhida}\nTotal: ${textoTotal(l)}` +
+              (obs ? `\nObservação: ${obs}` : "");
+  const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  if (!online) { window.open(link, "_blank"); return; }
+
+  const botao = e.target.querySelector("[type=submit]");
+  botao.disabled = true;
+  try {
+    await banco("reservar", {
+      p_data: $("data").value, p_hora: horaEscolhida, p_nome: nome,
+      p_servicos: l.map(s => s.nome).join(", "), p_obs: obs
+    });
+    await gerarHorarios();
+    atualizarResumo();
+    location.href = link;   // na mesma aba, para o navegador não bloquear
+  } catch (falha) {
+    const ocupado = falha.code === "23505";
+    if (ocupado) { await gerarHorarios(); atualizarResumo(); }
+    $("erro").textContent = ocupado
+      ? "Esse horário acabou de ser reservado. Escolha outro."
+      : "Não foi possível reservar. Tente novamente.";
+  } finally {
+    botao.disabled = false;
+  }
+};
+
+atualizarResumo();
+</script>
+</body>
+</html>
